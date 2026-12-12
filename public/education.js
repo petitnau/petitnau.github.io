@@ -18,7 +18,7 @@
   // Match the newest-first list to the map's chronological order.
   const entries = [...degrees.querySelectorAll('article')].reverse();
   const edges = map.querySelectorAll('#degree-edges path');
-  const loops = map.querySelectorAll('#degree-loops path');
+  const loop = map.querySelector('#degree-loops path');
   const guards = degreeCities.querySelectorAll('.guard');
   const states = [...degreeCities.querySelectorAll('.city')].map((city, i) => {
     const degree = entries[i];
@@ -32,9 +32,11 @@
     const t = document.createElement('i');
     t.textContent = 't';
     guards[i].append(t, ' = ' + start);
-    jump.onclick = city.onclick = loops[i].onclick = () => selectDegree(i);
-    return {degree, jump, city, edge: edges[i], loop: loops[i], guard: guards[i]};
+    jump.onclick = city.onclick = () => selectDegree(i);
+    return {degree, jump, city, edge: edges[i], guard: guards[i]};
   });
+  const latestDegree = states.length - 1;
+  loop.onclick = () => selectDegree(latestDegree);
 
   // Both views use the same 460 × 400 map. Turin is shared by two events.
   const points = {
@@ -237,17 +239,17 @@
 
   function selectDegree(index) {
     if (currentDegree === index) {
-      moveDot(states[index].city, [[states[index].loop]]);
+      if (index === latestDegree) moveDot(states[index].city, [[loop]]);
       return;
     }
-    for (const [i, {degree, jump, city, edge, loop, guard}] of states.entries()) {
+    loop.classList.toggle('pending', index !== latestDegree);
+    for (const [i, {degree, jump, city, edge, guard}] of states.entries()) {
       degree.classList.toggle('current', i === index);
       for (const button of [jump, city]) {
         if (i === index) button.setAttribute('aria-current', 'step');
         else button.removeAttribute('aria-current');
       }
       edge.classList.toggle('pending', i > index);
-      loop.classList.toggle('pending', i > index);
       guard.classList.toggle('pending', i > index);
     }
 
@@ -275,5 +277,5 @@
   showDegrees.onclick = () => selectView(false);
   showEvents.onclick = () => selectView(true);
   showDegrees.disabled = showEvents.hidden = dot.hidden = false;
-  selectDegree(states.length - 1);
+  selectDegree(latestDegree);
 })();
