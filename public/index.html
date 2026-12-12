@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roberto Pettinau</title>
+  <meta name="description" content="Roberto Pettinau, PhD student at the University of Oldenburg. Program verification, model checking and AI for open problems in theoretical computer science.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ac3c29'/%3E%3Cpath d='M9 5V27M9 16H25' stroke='%23fffaf4' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css?v=12">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || ''; } catch {}
+  </script>
+  <script defer src="logic.js?v=3"></script>
+  <script defer src="deduction.js?v=3"></script>
+  <script defer src="smtstr.js"></script>
+  <script defer src="email-sets.js"></script>
+  <script defer src="site.js?v=4"></script>
+  <script defer src="education.js?v=9"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
+    <symbol id="file" viewBox="0 0 20 20"><path d="M12 2H4v16h12V6l-4-4Zm0 0v5h4M7 10h6m-6 3.5h5"/></symbol>
+    <symbol id="copy" viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M13 4V3a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h.5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7A11.55 11.55 0 0 0 8.36 23.2c.58.1.79-.25.79-.56v-2.15c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.11-.12-.29-.51-1.47.11-3.07 0 0 .97-.31 3.18 1.19a10.96 10.96 0 0 1 5.79 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.78.12 3.07a4.49 4.49 0 0 1 1.19 3.11c0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="dblp" viewBox="0 0 22 22">
+      <g fill="currentColor" stroke="none"><path d="m3 1 12 3v6L3 7Zm0 7.6 6 1.55V16l-6-1.5ZM10 10.4l9-2.9v10.7L10 21Z"/></g>
+    </symbol>
+    <symbol id="award" viewBox="0 0 24 24">
+      <circle cx="12" cy="8.5" r="6.3"/><path d="M8.2 13.6 6 22l6-3 6 3-2.2-8.4"/>
+      <path stroke="none" fill="currentColor" d="m12 4.9 1.1 2.25 2.5.36-1.8 1.75.42 2.48L12 10.56l-2.22 1.18.42-2.48-1.8-1.75 2.5-.36Z"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="bio">
+      <h1><a href="./" title="Home">Roberto Pettinau</a></h1>
+      <p>I’m a PhD student in the <a href="https://uol.de/en/computingscience/groups/theorie-korrekter-systeme">Theory of Correct Systems</a> group at the <a href="https://uol.de/en/computingscience/groups/theorie-korrekter-systeme/roberto-pettinau">University of Oldenburg</a>.</p>
+      <p>I work on program verification and model checking. Lately, I’ve been using AI to tackle open problems in theoretical computer science.</p>
+      <div class="profiles">
+        <a href="https://github.com/petitnau"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        <a href="https://dblp.org/pid/369/4653.html"><svg aria-hidden="true"><use href="#dblp"/></svg>dblp</a>
+        <button id="theme" type="button" aria-label="Toggle dark mode" hidden>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.3A9 9 0 0 1 9.7 3.25a9 9 0 1 0 11 11.05Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav aria-label="Sections">
+      <div class="choices">
+        <a href="#papers" data-lemma="p → ¬¬p"><span>Papers</span></a>
+        <a href="#teaching" data-lemma="p ∨ q → q ∨ p"><span>Teaching</span></a>
+        <a href="#cv" data-lemma="p ∧ q → q"><span>CV</span></a>
+        <a href="#contact" data-lemma="p → p ∨ q"><span>Contact</span></a>
+      </div>
+      <div id="proof" role="group" aria-label="Click a formula to apply a rule or an inference line to undo it."></div>
+      <button id="new-lemma" title="New formula" aria-label="New formula" hidden>↻</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="home">
+      <h2>Research</h2>
+      <div class="research">
+        <div>
+          <h3>Model checking</h3>
+          <p>How do you check a protocol for every possible number of participants? In our <a href="#papers">TACAS paper</a>, Christoph Matheja and I study how to check a CTL<sup>*</sup> property on an infinite family of finite systems at once.</p>
+        </div>
+        <div>
+          <h3>SMT solvers</h3>
+          <p>I look for cases where Z3 gives the wrong answer. In <a href="https://github.com/Z3Prover/z3/issues/11325">one example</a>, two arrays agree at both possible indices, <code>true</code> and <code>false</code>, yet Z3 reported that they couldn’t be equal.</p>
+        </div>
+      </div>
+    </div>
+    <section id="papers" aria-labelledby="papers-title">
+      <h2 id="papers-title">Publications</h2>
+      <article>
+        <div class="date">2026 <span>TACAS</span></div>
+        <div>
+          <h3><a href="https://doi.org/10.1007/978-3-032-22749-2_15">CTL<sup>*</sup> Model Checking on Infinite Families of Finite-State Labeled Transition Systems</a></h3>
+          <p>With Christoph Matheja</p>
+          <a class="award" href="https://etaps.org/awards/best-paper/"><svg aria-hidden="true"><use href="#award"/></svg>ETAPS Distinguished Paper Award</a>
+        </div>
+        <div class="sources">
+          <a href="https://arxiv.org/pdf/2601.15756" aria-label="PDF of the CTL* technical report"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a>
+          <a href="https://doi.org/10.1007/978-3-032-22749-2_15">DOI<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </article>
+      <article>
+        <div class="date">2025 <span>FGCS</span></div>
+        <div>
+          <h3><a href="https://doi.org/10.1016/j.future.2024.107563">Smart Contract Languages: A Comparative Analysis</a></h3>
+          <p>With Massimo Bartoletti et al.</p>
+        </div>
+        <div class="sources">
+          <a href="https://arxiv.org/pdf/2404.04129" aria-label="PDF of Smart Contract Languages"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a>
+          <a href="https://doi.org/10.1016/j.future.2024.107563">DOI<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </article>
+      <article>
+        <div class="date">2024 <span>FMBC</span></div>
+        <div>
+          <h3><a href="https://doi.org/10.4230/OASIcs.FMBC.2024.6">Towards Benchmarking of Solidity Verification Tools</a></h3>
+          <p>With Massimo Bartoletti, Fabio Fioravanti, Giulia Matricardi and Franco Sainas</p>
+        </div>
+        <div class="sources">
+          <a href="https://arxiv.org/pdf/2402.10750" aria-label="PDF of Towards Benchmarking of Solidity Verification Tools"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a>
+          <a href="https://doi.org/10.4230/OASIcs.FMBC.2024.6">DOI<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </article>
+    </section>
+
+    <section id="teaching" aria-labelledby="teaching-title">
+      <h2 id="teaching-title">Teaching</h2>
+      <article>
+        <div class="date">2026–27</div>
+        <div>
+          <h3><a href="https://uol.de/en/computingscience/groups/theorie-korrekter-systeme/roberto-pettinau">University of Oldenburg <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <ul>
+            <li>Automated Program Verification</li>
+            <li>Advances in Program Verification</li>
+            <li lang="de">Proseminar: Entscheidungsprozeduren und Theorembeweiser</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <div class="date">Earlier</div>
+        <div>
+          <h3>University of Oldenburg</h3>
+          <ul>
+            <li>Program Verification <span>Viper</span></li>
+            <li>Verification of Probabilistic Programs <span>Caesar</span></li>
+            <li>Formal Foundations of Programming Languages <span>Lean</span></li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <div class="date">2023–24</div>
+        <div>
+          <h3>Technical University of Denmark</h3>
+          <ul><li>Program Verification</li><li>Automated Reasoning</li><li>Model Checking</li></ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="cv" aria-labelledby="cv-title">
+      <div class="cv-heading">
+        <h2 id="cv-title">
+          <span class="cv-views">
+            <button id="show-degrees" aria-controls="degrees" aria-pressed="true" disabled>Education</button>
+            <button id="show-events" aria-controls="events" aria-pressed="false" aria-label="Events" hidden>Events</button>
+          </span>
+        </h2>
+        <button id="toggle-map" aria-controls="trace-map" aria-expanded="false" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="4" cy="18" r="2.5"/><circle cx="20" cy="6" r="2.5"/><path d="M6.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8.5"/></svg>
+          <span>Show map</span>
+        </button>
+      </div>
+      <div class="education">
+        <div class="degrees" id="degrees">
+          <article data-start="2024">
+            <div class="date">2024–</div>
+            <div><h3>PhD student in Computer Science</h3>
+              <p>University of Oldenburg · Advised by Christoph Matheja</p></div>
+          </article>
+          <article data-start="2022">
+            <div class="date">2022–24</div>
+            <div><h3>MSc in Computer Science and Engineering</h3>
+              <p>Technical University of Denmark · Honours</p></div>
+          </article>
+          <article data-start="2018">
+            <div class="date">2018–21</div>
+            <div><h3>BSc in Computer Science</h3><p>University of Cagliari</p></div>
+          </article>
+        </div>
+        <div id="events" hidden></div>
+        <div id="trace-map" role="group" aria-label="Academic milestones by city" hidden>
+          <svg viewBox="0 0 460 400" aria-hidden="true">
+            <defs>
+              <marker id="trace-arrow" viewBox="0 0 8 8" refX="16" refY="4" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+                <path d="M0 0 8 4 0 8 2 4Z"/>
+              </marker>
+            </defs>
+            <g id="degree-edges">
+              <path d="M198 378 223 347"/>
+              <path d="M223 347 Q354 209 259 49"/>
+              <path d="M259 49 Q213 49 214 97"/>
+            </g>
+            <g id="degree-loops">
+              <path d="M223 347 C242 291 175 314 223 347"/>
+              <path d="M259 49 C223 6 295 6 259 49"/>
+              <path d="M214 97 C250 140 178 140 214 97"/>
+            </g>
+          </svg>
+          <div id="degree-cities">
+            <button class="city west" style="--x:223;--y:347">Cagliari</button>
+            <button class="city" style="--x:259;--y:49">Lyngby</button>
+            <button class="city west" style="--x:214;--y:97">Oldenburg</button>
+            <span class="guard" style="--x:233;--y:372"></span>
+            <span class="guard" style="--x:312;--y:200"></span>
+            <span class="guard west" style="--x:207;--y:43"></span>
+            <span id="trace-dot" aria-hidden="true"></span>
+          </div>
+          <div id="event-cities" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div class="contact-grid">
+        <div>
+          <div class="address" hidden>
+            <a id="email"></a>
+            <button type="button" id="copy-email" title="Copy email address" aria-label="Copy email address"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            <span id="feedback" role="status"></span>
+          </div>
+          <address>
+            Theory of Correct Systems<br>
+            Department of Computing Science<br>
+            University of Oldenburg<br>
+            26129 Oldenburg, Germany
+          </address>
+          <noscript><a href="https://uol.de/en/computingscience/groups/theorie-korrekter-systeme/roberto-pettinau">University contact details</a></noscript>
+        </div>
+        <div id="solver" hidden>
+          <pre aria-label="SMT-LIB constraints"></pre>
+          <button type="button" id="again">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5m-1-10v5h5"/></svg>Solve again
+          </button>
+        </div>
+      </div>
+    </section>
+    <div id="lemma" hidden aria-live="polite"></div>
+    <template id="paper">
+      <div class="short-paper">
+        <h2>On the Reachability of This Page</h2>
+        <p>Anonymous Visitor</p>
+        <p><strong>Abstract.</strong> We give a constructive proof that the fifth page is reachable in <span></span> inference steps.</p>
+        <q>The result seems obvious from here.</q> &nbsp;— Reviewer 2
+      </div>
+    </template>
+  </main>
+</body>
+</html>
