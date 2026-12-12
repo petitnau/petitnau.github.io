@@ -268,7 +268,6 @@ nav:not(:has(.choice-formula))::before { display: none; }
   margin-top: 24px;
 }
 .research p { margin-top: 8px; text-wrap: pretty; }
-.research code { font: .78em var(--mono); }
 .short-paper { text-align: center; margin: 40px auto; max-width: 28em; }
 .short-paper h2 { display: block; font-size: 29px; font-weight: 600; }
 .short-paper p { margin: .4em 0 1em; }
@@ -296,7 +295,6 @@ article + article { border-top: 1px solid var(--soft-rule); }
 }
 article p, article ul { margin-top: 6px; color: var(--muted); font-size: 18px; }
 article ul { list-style: none; padding: 0; }
-article li span { font: 13px var(--sans); margin-left: 10px; color: var(--accent); }
 sup { line-height: 0; font-size: .74em; vertical-align: .23em; }
 .award { color: var(--award); margin-top: 11px; vertical-align: top; gap: 5px; font-size: 13px; }
 .award svg { margin-left: -2px; }
@@ -305,23 +303,12 @@ sup { line-height: 0; font-size: .74em; vertical-align: .23em; }
 .sources a { font-size: 13px; letter-spacing: .02em; gap: 5px; min-height: 25px; }
 
 /* Education and events */
-.cv-heading, #toggle-map { display: flex; align-items: center; }
-.cv-heading h2 { flex: 1; }
 .cv-views { display: inline-flex; align-items: center; gap: .45em; }
 .cv-views button { letter-spacing: inherit; }
 .cv-views button[aria-pressed=false] { color: var(--muted); }
 .cv-views button:hover { color: var(--accent); }
 #show-events::before { content: "/"; margin-right: .45em; color: var(--rule); }
-#toggle-map {
-  margin-left: 20px;
-  min-height: 36px;
-  gap: 7px;
-  color: var(--muted);
-  font: 500 14px/1.4 var(--sans);
-}
-#toggle-map:is(:hover, [aria-expanded="true"]) { color: var(--accent); }
 .degrees .jump { display: none; }
-#events { grid-area: list; }
 .event-group {
   display: grid;
   grid-template-columns: 110px minmax(0, 1fr);
@@ -364,24 +351,26 @@ sup { line-height: 0; font-size: .74em; vertical-align: .23em; }
 .event-stop:is(:hover, :focus-visible) :is(small, span),
 .event-stop.highlight :is(small, span) { color: inherit; }
 @media screen {
-  .education:has(#trace-map:not([hidden])) {
+  .education {
     display: grid;
     grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
     grid-template-areas: "list map";
     column-gap: 4%;
     align-items: center;
   }
-  .degrees { grid-area: list; }
-  .education:has(#trace-map:not([hidden])) article {
+  /* Both lists size the same grid cell so the map stays put when switching. */
+  .degrees, #events { grid-area: list; }
+  .education > [aria-hidden=true] { visibility: hidden; }
+  .degrees article {
     position: relative;
     grid-template-columns: 84px minmax(0, 1fr);
   }
-  .education:has(#trace-map:not([hidden])) .jump {
+  .degrees .jump {
     display: block;
     position: absolute;
     inset: 0;
   }
-  .education:has(#trace-map:not([hidden])) .current :is(h3, .date),
+  .degrees .current :is(h3, .date),
   .degrees article:has(.jump:is(:hover, :focus-visible)) h3 { color: var(--accent); }
 }
 #trace-map {
@@ -391,7 +380,6 @@ sup { line-height: 0; font-size: .74em; vertical-align: .23em; }
   width: 100%;
   max-width: 470px;
   margin-inline: auto;
-  scroll-margin-bottom: 20px;
   isolation: isolate;
   container-type: inline-size;
 }
@@ -404,12 +392,7 @@ sup { line-height: 0; font-size: .74em; vertical-align: .23em; }
 }
 #trace-map::before {
   content: "";
-  /* The western crop includes Lisbon. The eastern one centres the degrees. */
-  background: url("europe.svg?v=2") right center / auto 100% no-repeat;
-  mask-image: radial-gradient(ellipse, black 51%, transparent 73%);
-}
-#trace-map.visits::before {
-  background-position: calc(-100cqw * var(--crop) / 460) center;
+  background: url("europe.svg?v=3") center / 100% 100% no-repeat;
   mask-image: linear-gradient(90deg, transparent, black 9%, black 85%, transparent),
               linear-gradient(transparent, black 15%, black 85%, transparent);
   mask-composite: intersect;
@@ -501,7 +484,7 @@ button.city:hover, .city.highlight, #degree-cities .city[aria-current] { color: 
   .city::before { transition: box-shadow .22s; }
 }
 @media screen and (max-width: 900px) {
-  .education:has(#trace-map:not([hidden])) {
+  .education {
     grid-template-columns: 100%;
     grid-template-areas: "map" "list";
   }
@@ -559,10 +542,9 @@ address { margin-top: 20px; font-style: normal; color: var(--muted); }
   #email { font-size: min(4.5vw, 18px); }
   #solver pre { font-size: min(3.75vw, 14px); }
   #new-lemma { right: -5px; width: 24px; font-size: 16px; }
-  .cv-heading h2 { font-size: clamp(21px, 6.7vw, 29px); gap: 12px; }
+  #cv-title { font-size: clamp(24px, 7.8vw, 31px); gap: 12px; }
   .cv-views { gap: .33em; }
   #show-events::before { margin-right: .33em; }
-  #toggle-map { margin-left: 12px; font-size: 13px; }
   .event-group { display: block; padding-block: 9px; }
   .event-group h3 { padding-top: 0; font-size: 18px; }
   .event-row { grid-template-columns: minmax(0, 1fr) 26px; column-gap: 10px; }
@@ -582,8 +564,7 @@ address { margin-top: 20px; font-style: normal; color: var(--muted); }
   html { background: white; }
   body { width: auto; margin: 0; padding: 0; font-size: 11pt; }
   nav, .profiles, .sources, #solver, #copy-email, #feedback, address, #lemma, #home,
-  #toggle-map, #trace-map, #events, #show-events { display: none; }
-  #degrees[hidden] { display: block !important; }
+  #trace-map, #events, #show-events { display: none; }
   #show-degrees[aria-pressed] { color: var(--ink); }
   header, .contact-grid, section[hidden] { display: block !important; }
   .bio p { max-width: none; margin-top: 4pt; }
@@ -592,7 +573,7 @@ address { margin-top: 20px; font-style: normal; color: var(--muted); }
   h2 { font-size: 16pt; break-after: avoid; }
   h3, .date { font-size: 11pt; }
   article { grid-template-columns: 58pt 1fr; padding: 6pt 0; break-inside: avoid; }
-  article p, article ul, article li span, .date span, .award, #email { font-size: 10pt; margin-top: 1pt; }
+  article p, article ul, .date span, .award, #email { font-size: 10pt; margin-top: 1pt; }
   article li { display: inline; }
   article li + li::before { content: " · "; }
   .contact-grid { margin-top: 2pt; }

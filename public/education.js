@@ -2,7 +2,6 @@
   'use strict';
 
   const cv = document.querySelector('#cv');
-  const toggle = cv.querySelector('#toggle-map');
   const map = cv.querySelector('#trace-map');
   const showDegrees = cv.querySelector('#show-degrees');
   const showEvents = cv.querySelector('#show-events');
@@ -37,16 +36,15 @@
     return {degree, jump, city, edge: edges[i], loop: loops[i], guard: guards[i]};
   });
 
-  // City centres in the same projection as europe.svg. Turin is shared.
-  const crop = 32;
+  // Both views use the same 460 × 400 map. Turin is shared by two events.
   const points = {
-    Copenhagen:  [358, 51],
-    Eindhoven:   [281, 126, 'west above'],
-    Bochum:      [301, 126],
-    Luxembourg:  [287, 159, 'west lower'],
-    Turin:       [303, 242],
-    Lisbon:      [66, 325],
-    Pula:        [319, 351]
+    Copenhagen:  [326, 51],
+    Eindhoven:   [249, 126, 'west above'],
+    Bochum:      [269, 126],
+    Luxembourg:  [255, 159, 'west lower'],
+    Turin:       [271, 242],
+    Lisbon:      [34, 325],
+    Pula:        [287, 351]
   };
   const groups = [
     {
@@ -104,7 +102,6 @@
   ];
 
   const destinations = new Map();
-  map.style.setProperty('--crop', crop);
 
   // The list and the map share a highlight.
   function highlight(visits = selectedEvent ? [selectedEvent] : []) {
@@ -132,7 +129,7 @@
     const [x, y, side = ''] = points[city];
     const node = document.createElement('button');
     node.className = 'city ' + side;
-    node.style.setProperty('--x', x - crop);
+    node.style.setProperty('--x', x);
     node.style.setProperty('--y', y);
 
     const label = document.createElement('span');
@@ -215,7 +212,7 @@
   }
 
   map.addEventListener('click', e => {
-    if (!events.hidden && !e.target.closest('.city')) selectEvent(null);
+    if (!eventCities.hidden && !e.target.closest('.city')) selectEvent(null);
   });
 
   // Run a short flight on the actual SVG geometry. The resting position is
@@ -224,7 +221,7 @@
     dot.getAnimations().forEach(animation => animation.cancel());
     dot.style.setProperty('--x', city.style.getPropertyValue('--x'));
     dot.style.setProperty('--y', city.style.getPropertyValue('--y'));
-    if (!legs.length || reducedMotion.matches || map.hidden) return;
+    if (!legs.length || reducedMotion.matches) return;
 
     const frames = [];
     for (const [path, backwards] of legs) {
@@ -263,42 +260,20 @@
     currentDegree = index;
   }
 
-  function setMap(open) {
-    toggle.setAttribute('aria-expanded', open);
-    toggle.querySelector('span').textContent = open ? 'Hide map' : 'Show map';
-    map.hidden = !open;
-    if (open) {
-      map.scrollIntoView({
-        block: 'nearest',
-        behavior: reducedMotion.matches ? 'instant' : 'smooth'
-      });
-    }
-  }
-
   function selectView(showVisits) {
     showEvents.setAttribute('aria-pressed', showVisits);
     showDegrees.setAttribute('aria-pressed', !showVisits);
-    events.hidden = eventCities.hidden = !showVisits;
-    degrees.hidden = degreeCities.hidden = showVisits;
+    events.setAttribute('aria-hidden', !showVisits);
+    degrees.setAttribute('aria-hidden', showVisits);
+    eventCities.hidden = !showVisits;
+    degreeCities.hidden = showVisits;
     map.classList.toggle('visits', showVisits);
-    if (showVisits) {
-      map.hidden = false;
-      toggle.hidden = true;
-      map.setAttribute('aria-label', 'Events by city');
-      highlight();
-    } else {
-      map.setAttribute('aria-label', 'Academic milestones by city');
-      toggle.hidden = false;
-      toggle.setAttribute('aria-expanded', !map.hidden);
-      toggle.querySelector('span').textContent = map.hidden ? 'Show map' : 'Hide map';
-      currentDegree = null;
-      selectDegree(states.length - 1);
-    }
+    map.setAttribute('aria-label', showVisits ? 'Events by city' : 'Academic milestones by city');
+    if (showVisits) highlight();
   }
 
-  toggle.onclick = () => setMap(map.hidden);
   showDegrees.onclick = () => selectView(false);
   showEvents.onclick = () => selectView(true);
-  showDegrees.disabled = showEvents.hidden = toggle.hidden = false;
-  selectView(false);
+  showDegrees.disabled = showEvents.hidden = dot.hidden = false;
+  selectDegree(states.length - 1);
 })();

@@ -6,7 +6,7 @@
   <title>Roberto Pettinau</title>
   <meta name="description" content="Roberto Pettinau, PhD student at the University of Oldenburg. Program verification, model checking and AI for open problems in theoretical computer science.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ac3c29'/%3E%3Cpath d='M9 5V27M9 16H25' stroke='%23fffaf4' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="site.css?v=12">
+  <link rel="stylesheet" href="site.css?v=13">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('theme') || ''; } catch {}
   </script>
@@ -15,7 +15,7 @@
   <script defer src="smtstr.js"></script>
   <script defer src="email-sets.js"></script>
   <script defer src="site.js?v=4"></script>
-  <script defer src="education.js?v=9"></script>
+  <script defer src="education.js?v=10"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -70,8 +70,8 @@
           <p>How do you check a protocol for every possible number of participants? In our <a href="#papers">TACAS paper</a>, Christoph Matheja and I study how to check a CTL<sup>*</sup> property on an infinite family of finite systems at once.</p>
         </div>
         <div>
-          <h3>SMT solvers</h3>
-          <p>I look for cases where Z3 gives the wrong answer. In <a href="https://github.com/Z3Prover/z3/issues/11325">one example</a>, two arrays agree at both possible indices, <code>true</code> and <code>false</code>, yet Z3 reported that they couldn’t be equal.</p>
+          <h3>Probabilistic program verification</h3>
+          <p>A program returns two bits, each equally likely to be 0 or 1. Are they independent? I’m developing a program logic that uses permissions to track independence and a custom Z3 theory to reason about probability distributions.</p>
         </div>
       </div>
     </div>
@@ -116,24 +116,13 @@
     <section id="teaching" aria-labelledby="teaching-title">
       <h2 id="teaching-title">Teaching</h2>
       <article>
-        <div class="date">2026–27</div>
+        <div class="date">2024–</div>
         <div>
           <h3><a href="https://uol.de/en/computingscience/groups/theorie-korrekter-systeme/roberto-pettinau">University of Oldenburg <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
           <ul>
             <li>Automated Program Verification</li>
-            <li>Advances in Program Verification</li>
-            <li lang="de">Proseminar: Entscheidungsprozeduren und Theorembeweiser</li>
-          </ul>
-        </div>
-      </article>
-      <article>
-        <div class="date">Earlier</div>
-        <div>
-          <h3>University of Oldenburg</h3>
-          <ul>
-            <li>Program Verification <span>Viper</span></li>
-            <li>Verification of Probabilistic Programs <span>Caesar</span></li>
-            <li>Formal Foundations of Programming Languages <span>Lean</span></li>
+            <li>Verification of Probabilistic Programs</li>
+            <li>Formal Foundations of Programming Languages</li>
           </ul>
         </div>
       </article>
@@ -147,18 +136,12 @@
     </section>
 
     <section id="cv" aria-labelledby="cv-title">
-      <div class="cv-heading">
-        <h2 id="cv-title">
-          <span class="cv-views">
-            <button id="show-degrees" aria-controls="degrees" aria-pressed="true" disabled>Education</button>
-            <button id="show-events" aria-controls="events" aria-pressed="false" aria-label="Events" hidden>Events</button>
-          </span>
-        </h2>
-        <button id="toggle-map" aria-controls="trace-map" aria-expanded="false" hidden>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="4" cy="18" r="2.5"/><circle cx="20" cy="6" r="2.5"/><path d="M6.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8.5"/></svg>
-          <span>Show map</span>
-        </button>
-      </div>
+      <h2 id="cv-title">
+        <span class="cv-views">
+          <button id="show-degrees" aria-controls="degrees" aria-pressed="true" disabled>Education</button>
+          <button id="show-events" aria-controls="events" aria-pressed="false" aria-label="Events" hidden>Events</button>
+        </span>
+      </h2>
       <div class="education">
         <div class="degrees" id="degrees">
           <article data-start="2024">
@@ -176,8 +159,8 @@
             <div><h3>BSc in Computer Science</h3><p>University of Cagliari</p></div>
           </article>
         </div>
-        <div id="events" hidden></div>
-        <div id="trace-map" role="group" aria-label="Academic milestones by city" hidden>
+        <div id="events" aria-hidden="true"></div>
+        <div id="trace-map" role="group" aria-label="Academic milestones by city">
           <svg viewBox="0 0 460 400" aria-hidden="true">
             <defs>
               <marker id="trace-arrow" viewBox="0 0 8 8" refX="16" refY="4" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
@@ -185,24 +168,24 @@
               </marker>
             </defs>
             <g id="degree-edges">
-              <path d="M198 378 223 347"/>
-              <path d="M223 347 Q354 209 259 49"/>
-              <path d="M259 49 Q213 49 214 97"/>
+              <path d="M264 378 289 347"/>
+              <path d="M289 347 Q420 209 325 49"/>
+              <path d="M325 49 Q279 49 280 97"/>
             </g>
             <g id="degree-loops">
-              <path d="M223 347 C242 291 175 314 223 347"/>
-              <path d="M259 49 C223 6 295 6 259 49"/>
-              <path d="M214 97 C250 140 178 140 214 97"/>
+              <path d="M289 347 C308 291 241 314 289 347"/>
+              <path d="M325 49 C289 6 361 6 325 49"/>
+              <path d="M280 97 C316 140 244 140 280 97"/>
             </g>
           </svg>
           <div id="degree-cities">
-            <button class="city west" style="--x:223;--y:347">Cagliari</button>
-            <button class="city" style="--x:259;--y:49">Lyngby</button>
-            <button class="city west" style="--x:214;--y:97">Oldenburg</button>
-            <span class="guard" style="--x:233;--y:372"></span>
-            <span class="guard" style="--x:312;--y:200"></span>
-            <span class="guard west" style="--x:207;--y:43"></span>
-            <span id="trace-dot" aria-hidden="true"></span>
+            <button class="city west" style="--x:289;--y:347">Cagliari</button>
+            <button class="city" style="--x:325;--y:49">Lyngby</button>
+            <button class="city west" style="--x:280;--y:97">Oldenburg</button>
+            <span class="guard" style="--x:299;--y:372"></span>
+            <span class="guard" style="--x:378;--y:200"></span>
+            <span class="guard west" style="--x:273;--y:43"></span>
+            <span id="trace-dot" aria-hidden="true" hidden></span>
           </div>
           <div id="event-cities" hidden></div>
         </div>
