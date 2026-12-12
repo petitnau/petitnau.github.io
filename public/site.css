@@ -260,7 +260,7 @@ nav:not(:has(.choice-formula))::before { display: none; }
   @keyframes build { from { opacity: 0; transform: translateY(3px); } }
 }
 
-/* Home and the reader's paper */
+/* Home and the completed proof */
 .research {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -268,10 +268,13 @@ nav:not(:has(.choice-formula))::before { display: none; }
   margin-top: 24px;
 }
 .research p { margin-top: 8px; text-wrap: pretty; }
-.short-paper { text-align: center; margin: 40px auto; max-width: 28em; }
-.short-paper h2 { display: block; font-size: 29px; font-weight: 600; }
-.short-paper p { margin: .4em 0 1em; }
-.short-paper q { font-style: italic; }
+#lemma {
+  display: grid;
+  place-items: center;
+  min-height: clamp(128px, 24vh, 240px);
+  font-size: clamp(56px, 8vw, 88px);
+  line-height: 1;
+}
 
 /* Publications, teaching and CV */
 main { margin-top: 64px; }

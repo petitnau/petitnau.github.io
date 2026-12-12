@@ -53,7 +53,6 @@
   let puzzle, tree, selected = -1;
   const hole = seq => ({ seq, rule: null, kids: [] });
   const done = node => !!node.rule && node.kids.every(done);
-  const steps = node => 1 + node.kids.reduce((sum, child) => sum + steps(child), 0);
 
   links.forEach((link, i) => {
     const item = piece('div', 'choice-formula');
@@ -213,13 +212,6 @@
     home.hidden = i !== -1;
     const pageTitle = i === fifth ? 'The fifth page' : links[i]?.lastElementChild.textContent;
     document.title = pageTitle ? pageTitle + ' · Roberto Pettinau' : 'Roberto Pettinau';
-    if (i === fifth) {
-      const paper = document.querySelector('#paper').content.cloneNode(true);
-      paper.querySelector('span').textContent = steps(tree);
-      pages[fifth].replaceChildren(paper);
-    } else {
-      pages[fifth].replaceChildren();
-    }
     if (i === contact) solve();
     else finish();
 
