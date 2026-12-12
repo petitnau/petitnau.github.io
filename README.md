@@ -2,6 +2,8 @@
 
 Personal academic website. The static site lives in `public/` and needs no build step.
 
+Pushing changes to `public/` on the `gh-pages` branch publishes them to [petitnau.github.io](https://petitnau.github.io/) through GitHub Actions.
+
 ## Local preview
 
 From the repository root, run
